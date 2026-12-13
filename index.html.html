@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taze Yayla | Trabzon'dan Doğal Tereyağı, Çay, Fındık ve Köy Yumurtası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#F2F7F4',
+              100: '#DFECE4',
+              200: '#BFD9C9',
+              500: '#2E6B4C',
+              600: '#23573D',
+              700: '#1E4D36',
+              800: '#163B29',
+              900: '#0F2A1D'
+            },
+            cream: {
+              50: '#FDFCF9',
+              100: '#FAF8F3',
+              200: '#F2EFE6',
+              300: '#E5DFD0'
+            },
+            butter: {
+              100: '#FDF3DC',
+              400: '#E5A93C',
+              500: '#D98A2B',
+              600: '#B8701E'
+            },
+            terracotta: '#C84B31'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-cream-100 text-stone-800 antialiased">
+
+  <!-- Top Marquee Announcement Bar -->
+  <div class="bg-forest-800 text-cream-50 text-xs font-medium py-2 overflow-hidden border-b border-forest-700">
+    <div class="marquee-track">
+      <div class="flex items-center gap-8 px-4 tracking-wide uppercase">
+        <span>✨ YAYLA10 KODUYLA SEPETTE %10 İNDİRİM</span>
+        <span class="text-butter-400">•</span>
+        <span>🚚 1.500 TL ÜZERİ ÜCRETSİZ KARGO</span>
+        <span class="text-butter-400">•</span>
+        <span>❄️ TEREYAĞI VE YUMURTADA BUZ AKÜLÜ SOĞUK PAKET</span>
+        <span class="text-butter-400">•</span>
+        <span>🌿 TRABZON YAYLALARINDAN %100 DOĞAL VE KATKISIZ</span>
+        <span class="text-butter-400">•</span>
+      </div>
+      <div class="flex items-center gap-8 px-4 tracking-wide uppercase" aria-hidden="true">
+        <span>✨ YAYLA10 KODUYLA SEPETTE %10 İNDİRİM</span>
+        <span class="text-butter-400">•</span>
+        <span>🚚 1.500 TL ÜZERİ ÜCRETSİZ KARGO</span>
+        <span class="text-butter-400">•</span>
+        <span>❄️ TEREYAĞI VE YUMURTADA BUZ AKÜLÜ SOĞUK PAKET</span>
+        <span class="text-butter-400">•</span>
+        <span>🌿 TRABZON YAYLALARINDAN %100 DOĞAL VE KATKISIZ</span>
+        <span class="text-butter-400">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <!-- Mobile Menu Button & Logo -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg text-forest-800 hover:bg-cream-200 transition" aria-label="Menüyü aç">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-forest-700 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-forest-800 transition shrink-0">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18l5.5-8 4 5.5 3.5-4.5L21 18H3z" />
+                <path d="M12 4c1.5 0 3 1.2 3 3-1.8 0-3-1.2-3-3z" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="whitespace-nowrap">
+              <span class="block font-serif text-xl sm:text-2xl font-bold text-forest-900 leading-none tracking-tight">Taze Yayla</span>
+              <span class="block text-[10px] font-semibold tracking-widest uppercase text-forest-600 mt-1">Trabzon · Doğal Kiler</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-stone-700 whitespace-nowrap">
+          <button type="button" data-nav-cat="tereyagi" class="hover:text-forest-700 transition">Tereyağı</button>
+          <button type="button" data-nav-cat="cay" class="hover:text-forest-700 transition">Çay</button>
+          <button type="button" data-nav-cat="findik" class="hover:text-forest-700 transition">Fındık</button>
+          <button type="button" data-nav-cat="yumurta" class="hover:text-forest-700 transition">Yumurta</button>
+          <button type="button" data-nav-cat="paket" class="text-terracotta font-semibold hover:opacity-80 transition">Paketler</button>
+          <a href="#tarifler" class="hover:text-forest-700 transition">Tarifler</a>
+          <a href="#sss" class="hidden xl:inline hover:text-forest-700 transition">SSS</a>
+        </nav>
+
+        <!-- Search & Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div class="hidden md:flex items-center relative">
+            <input id="desktopSearch" type="text" placeholder="Ürün ara..." class="w-40 xl:w-52 pl-9 pr-3 py-2 text-xs bg-white border border-cream-300 rounded-full focus:outline-none focus:border-forest-600 focus:ring-1 focus:ring-forest-600 transition" />
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 pointer-events-none"></i>
+          </div>
+
+          <button id="trackOrderOpenBtn" type="button" title="Sipariş Takibi" class="p-2 rounded-full text-stone-700 hover:bg-cream-200 hover:text-forest-800 transition flex items-center gap-1.5">
+            <i data-lucide="package-search" class="w-5 h-5"></i>
+            <span class="hidden xl:inline text-xs font-medium">Takip</span>
+          </button>
+
+          <button id="favFilterBtn" type="button" title="Favorilerim" class="relative p-2 rounded-full text-stone-700 hover:bg-cream-200 hover:text-terracotta transition">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="favBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button id="cartOpenBtn" type="button" class="relative flex items-center gap-2 bg-forest-700 hover:bg-forest-800 text-white px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Sepet</span>
+            <span id="cartCountBadge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-butter-400 text-forest-900 text-xs font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="md:hidden pb-3">
+        <div class="relative">
+          <input id="mobileSearch" type="text" placeholder="Ürün ara: Yayla tereyağı, ilk hasat çay..." class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-cream-300 rounded-full focus:outline-none focus:border-forest-600" />
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream-50 border-t border-cream-300 px-4 py-4 space-y-2 shadow-lg">
+      <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+        <button type="button" data-nav-cat="all" class="text-left px-3 py-2 rounded-lg hover:bg-cream-200">Tüm Ürünler</button>
+        <button type="button" data-nav-cat="tereyagi" class="text-left px-3 py-2 rounded-lg hover:bg-cream-200">Tereyağı</button>
+        <button type="button" data-nav-cat="cay" class="text-left px-3 py-2 rounded-lg hover:bg-cream-200">Trabzon Çayı</button>
+        <button type="button" data-nav-cat="findik" class="text-left px-3 py-2 rounded-lg hover:bg-cream-200">Fındık</button>
+        <button type="button" data-nav-cat="yumurta" class="text-left px-3 py-2 rounded-lg hover:bg-cream-200">Köy Yumurtası</button>
+        <button type="button" data-nav-cat="paket" class="text-left px-3 py-2 rounded-lg bg-butter-100/70 text-terracotta font-semibold">Tanışma Paketleri</button>
+      </div>
+      <div class="pt-2 border-t border-cream-200 flex items-center gap-4 text-sm text-stone-600 px-3">
+        <a href="#tarifler" class="mobile-close-link hover:text-forest-700">Tarifler</a>
+        <a href="#paketleme" class="mobile-close-link hover:text-forest-700">Soğuk Kargo</a>
+        <a href="#sss" class="mobile-close-link hover:text-forest-700">Sık Sorulanlar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-forest-900 text-white">
+      <div class="absolute inset-0">
+        <img src="images/hero-yayla.jpg" alt="Trabzon yaylasında doğal kahvaltı sofrası" class="w-full h-full object-cover object-center opacity-85" />
+        <div class="absolute inset-0 bg-gradient-to-r from-forest-900/90 via-forest-900/65 to-forest-900/20"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full px-3.5 py-1.5 text-xs font-medium text-cream-50 mb-5">
+            <span class="w-2 h-2 rounded-full bg-butter-400"></span>
+            Trabzon yaylalarından haftalık taze gönderim
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+            Yayladan sofranıza,<br class="hidden sm:inline" /> katkısız Karadeniz lezzeti.
+          </h1>
+          <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-cream-100/90 leading-relaxed max-w-xl">
+            Taze yayık tereyağı, ilk hasat Trabzon çayı, çifte kavrulmuş fındık ve günlük toplanan gezen tavuk köy yumurtası. Hiçbir katkı olmadan, özenli soğuk zincir paketlemesiyle kapınızda.
+          </p>
+          <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+            <a href="#urunler" class="inline-flex items-center gap-2 bg-butter-500 hover:bg-butter-600 text-white font-semibold px-6 py-3.5 rounded-full text-sm shadow-lg transition">
+              Ürünleri Keşfet
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <button type="button" data-nav-cat="paket" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-semibold px-6 py-3.5 rounded-full text-sm transition">
+              Tanışma Paketleri
+            </button>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-cream-200/90">
+            <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-butter-400"></i> %100 Katkısız ve Doğal</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="snowflake" class="w-4 h-4 text-butter-400"></i> Buz Akülü Özel Koli</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 text-butter-400"></i> 4.9 / 5 Müşteri Memnuniyeti</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Trust Bar -->
+    <section class="bg-white border-b border-cream-300/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-stone-900">Üreticiden Sofranıza</p>
+              <p class="text-[11px] sm:text-xs text-stone-500">%100 doğal, katkısız</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-butter-100 text-butter-600 flex items-center justify-center shrink-0">
+              <i data-lucide="tag" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-stone-900">Sepette %10 İndirim</p>
+              <p class="text-[11px] sm:text-xs text-stone-500">YAYLA10 koduyla anında</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-stone-900">Ücretsiz Kargo</p>
+              <p class="text-[11px] sm:text-xs text-stone-500">1.500 TL üzeri siparişlerde</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-stone-900">Güvenli Ödeme</p>
+              <p class="text-[11px] sm:text-xs text-stone-500">Kart, Havale veya WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Categories Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Kategoriler</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">Bugün mutfağınıza ne lazım?</h2>
+          <p class="text-sm text-stone-600 mt-1">Trabzon'un en taze, katkısız lezzetleri tek tıkla sofranızda.</p>
+        </div>
+        <button type="button" data-nav-cat="all" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900 transition self-start sm:self-auto">
+          Tüm Ürünleri Gör <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <button type="button" data-cat-card="tereyagi" class="group text-left bg-white rounded-2xl overflow-hidden border border-cream-300/80 card-hover">
+          <div class="aspect-[4/3] overflow-hidden bg-cream-200">
+            <img src="images/tereyagi.jpg" alt="Yayla Tereyağı" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-sm text-forest-900">Yayla Tereyağı</p>
+            <p class="text-xs text-stone-500 mt-0.5">Tuzsuz, tuzlu, sade yağ</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="cay" class="group text-left bg-white rounded-2xl overflow-hidden border border-cream-300/80 card-hover">
+          <div class="aspect-[4/3] overflow-hidden bg-cream-200">
+            <img src="images/trabzon-cayi.jpg" alt="Trabzon Çayı" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-sm text-forest-900">Trabzon Çayı</p>
+            <p class="text-xs text-stone-500 mt-0.5">İlk hasat filiz & dökme</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="findik" class="group text-left bg-white rounded-2xl overflow-hidden border border-cream-300/80 card-hover">
+          <div class="aspect-[4/3] overflow-hidden bg-cream-200">
+            <img src="images/karadeniz-findigi.jpg" alt="Karadeniz Fındığı" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-sm text-forest-900">Karadeniz Fındığı</p>
+            <p class="text-xs text-stone-500 mt-0.5">Kavrulmuş & çiğ iç fındık</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="yumurta" class="group text-left bg-white rounded-2xl overflow-hidden border border-cream-300/80 card-hover">
+          <div class="aspect-[4/3] overflow-hidden bg-cream-200">
+            <img src="images/koy-yumurtasi.jpg" alt="Köy Yumurtası" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-sm text-forest-900">Köy Yumurtası</p>
+            <p class="text-xs text-stone-500 mt-0.5">Günlük gezen tavuk</p>
+          </div>
+        </button>
+
+        <button type="button" data-cat-card="paket" class="group col-span-2 sm:col-span-1 text-left bg-white rounded-2xl overflow-hidden border border-butter-400/60 card-hover">
+          <div class="aspect-[4/3] overflow-hidden bg-cream-200 relative">
+            <img src="images/kargo-paketi.jpg" alt="Tanışma Paketleri" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <span class="absolute top-2.5 left-2.5 bg-terracotta text-white text-[10px] font-bold px-2.5 py-1 rounded-full">KARGO BEDAVA</span>
+          </div>
+          <div class="p-3.5">
+            <p class="font-bold text-sm text-forest-900">Tanışma Paketleri</p>
+            <p class="text-xs text-stone-500 mt-0.5">Avantajlı 4'lü setler</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="urunler" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-white rounded-3xl border border-cream-300/80 p-5 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-cream-200">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Yeni Hasat</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-forest-50 text-forest-700 font-medium" id="productCountLabel">10 ürün</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">Sezonun En Taze Ürünleri</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="categoryPills" class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-forest-700 text-white">Tümü</button>
+              <button type="button" data-filter="tereyagi" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-cream-200 text-stone-700 hover:bg-cream-300">Tereyağı</button>
+              <button type="button" data-filter="cay" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-cream-200 text-stone-700 hover:bg-cream-300">Çay</button>
+              <button type="button" data-filter="findik" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-cream-200 text-stone-700 hover:bg-cream-300">Fındık</button>
+              <button type="button" data-filter="yumurta" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-cream-200 text-stone-700 hover:bg-cream-300">Yumurta</button>
+              <button type="button" data-filter="paket" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-cream-200 text-stone-700 hover:bg-cream-300">Paketler</button>
+            </div>
+            <select id="sortSelect" aria-label="Sıralama" class="ml-auto sm:ml-2 text-xs font-medium bg-cream-100 border border-cream-300 rounded-full px-3.5 py-1.5 text-stone-700 focus:outline-none focus:border-forest-600">
+              <option value="featured">Önerilen</option>
+              <option value="price-asc">Fiyat: Artan</option>
+              <option value="price-desc">Fiyat: Azalan</option>
+              <option value="reviews">En Çok Yorumlanan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Search / Favorites Filter Banner -->
+        <div id="activeFilterNotice" class="hidden mt-4 flex items-center justify-between bg-forest-50 border border-forest-200 text-forest-800 px-4 py-2.5 rounded-xl text-xs">
+          <span id="activeFilterText"></span>
+          <button id="clearFiltersBtn" type="button" class="font-bold underline hover:text-forest-900">Filtreyi Temizle</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Taze Yayla + Cold Chain Packaging Story -->
+    <section id="paketleme" class="bg-forest-900 text-cream-50 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-butter-400">Neden Taze Yayla?</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 leading-tight">
+                Kolinizi kendi sofranıza hazırlar gibi tek tek paketliyoruz.
+              </h2>
+              <p class="text-sm sm:text-base text-cream-200/90 mt-3 leading-relaxed">
+                Tereyağı ve köy yumurtasının kargo yolculuğunda ne kadar hassas olduğunu biliyoruz. Bu yüzden her siparişi standart koliye değil, ısı yalıtımlı soğuk zincir kutularına yerleştiriyoruz.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <span class="text-xs font-bold text-butter-400">01</span>
+                <h3 class="font-bold text-sm text-white mt-1">Katkısız ve Doğal</h3>
+                <p class="text-xs text-cream-200/85 mt-1 leading-relaxed">İçindekiler listesi tek satır: koruyucu, renklendirici veya karışım yok.</p>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <span class="text-xs font-bold text-butter-400">02</span>
+                <h3 class="font-bold text-sm text-white mt-1">Buz Akülü Soğuk Kutu</h3>
+                <p class="text-xs text-cream-200/85 mt-1 leading-relaxed">Tereyağları vakumlu ambalajda, ısı yalıtımlı strafor ve buz aküsüyle çıkar.</p>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <span class="text-xs font-bold text-butter-400">03</span>
+                <h3 class="font-bold text-sm text-white mt-1">Kırılmaz Yumurta Viyolü</h3>
+                <p class="text-xs text-cream-200/85 mt-1 leading-relaxed">Her yumurta darbe emici çift katmanlı viyolde sabitlenir, sağlam ulaşır.</p>
+              </div>
+              <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                <span class="text-xs font-bold text-butter-400">04</span>
+                <h3 class="font-bold text-sm text-white mt-1">Haftalık Taze Çıkış</h3>
+                <p class="text-xs text-cream-200/85 mt-1 leading-relaxed">Hafta sonu kargoda beklemesin diye Pazartesi–Perşembe taze gönderim.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+              <img src="images/kargo-paketi.jpg" alt="Taze Yayla özenli kargo kolisi" class="w-full h-auto object-cover" />
+              <div class="bg-forest-800/95 p-5 sm:p-6 border-t border-white/10">
+                <p class="text-sm italic text-cream-100 leading-relaxed">
+                  “Tereyağı buz gibi, yumurtaların tek bir tanesi bile çatlamadan ertesi gün elime ulaştı. Paketleme özeni gerçekten güven veriyor.”
+                </p>
+                <div class="mt-3 flex items-center justify-between text-xs text-cream-200">
+                  <span class="font-semibold text-white">Hüseyin A. · Onaylı Müşteri (İstanbul)</span>
+                  <span class="text-butter-400 font-bold">★★★★★</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Customer Reviews -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Müşteri Yorumları</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">Sofralardan gelen gerçek yorumlar</h2>
+        </div>
+        <div class="flex items-center gap-3 bg-white border border-cream-300 rounded-2xl px-4 py-2.5 self-start sm:self-auto">
+          <span class="text-2xl font-extrabold text-forest-900">4.9</span>
+          <div>
+            <div class="text-butter-500 text-xs tracking-tight">★★★★★</div>
+            <p class="text-[11px] text-stone-500 font-medium">340+ onaylı değerlendirme</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5" id="reviewsGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Yayladan Tarifler (Interactive Recipe Tabs) -->
+    <section id="tarifler" class="bg-cream-200/70 border-y border-cream-300/80 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Yayladan Tarifler</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">Bugün mutfakta ne pişsin?</h2>
+          <p class="text-sm text-stone-600 mt-1">Ürünlerimizle dakikalar içinde hazırlayabileceğiniz gerçek Karadeniz lezzetleri.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Recipe Selector List -->
+          <div class="lg:col-span-4 space-y-2.5" id="recipeTabs">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Active Recipe Detail Card -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-cream-300/90 p-6 sm:p-8 shadow-sm" id="recipeDetail">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparency & Origin Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="bg-forest-50 border border-forest-200/80 rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-700">Şeffaflık Sözümüz</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1">Yayladan sofranıza, şeffaf üretimle</h2>
+          <p class="text-sm text-stone-700 mt-2 leading-relaxed">
+            Ne yediğinizi bilmeniz bizim için en önemli kural. Tereyağlarımızda sadece saf süt kreması, çayımızda boyasız ilk hasat yaprak, fındığımızda ise yeni mahsul Karadeniz fındığı kullanıyoruz.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium text-forest-800">
+            <span class="bg-white px-3 py-1.5 rounded-full border border-forest-200">✓ Koruyucu ve katkı maddesi yok</span>
+            <span class="bg-white px-3 py-1.5 rounded-full border border-forest-200">✓ Haftalık taze yayık üretimi</span>
+            <span class="bg-white px-3 py-1.5 rounded-full border border-forest-200">✓ Koşulsuz memnuniyet desteği</span>
+          </div>
+        </div>
+        <button id="openGuaranteeBtn" type="button" class="shrink-0 bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">
+          Doğallık Taahhüdümüzü İncele
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="sss" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest-600">Sık Sorulan Sorular</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900">Aklınızda soru kalmasın</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Kargo, soğuk paketleme, saklama koşulları ve ödeme hakkında en çok merak edilenleri derledik.
+          </p>
+          <div class="pt-2 space-y-2.5">
+            <button id="faqWhatsappBtn" type="button" class="w-full flex items-center justify-between bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-2xl text-sm font-semibold transition">
+              <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp'tan hızlı sor</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="faqTrackBtn" type="button" class="w-full flex items-center justify-between bg-white hover:bg-cream-200 border border-cream-300 text-forest-900 px-4 py-3 rounded-2xl text-sm font-semibold transition">
+              <span class="flex items-center gap-2"><i data-lucide="package-search" class="w-4 h-4"></i> Siparişimi takip et</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-3" id="faqList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-900 text-cream-200 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-butter-500 text-white flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18l5.5-8 4 5.5 3.5-4.5L21 18H3z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block font-serif text-xl font-bold text-white leading-none">Taze Yayla</span>
+              <span class="block text-[10px] tracking-widest uppercase text-butter-400 mt-0.5">tazeyayla.com.tr</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-cream-200/80 leading-relaxed max-w-sm">
+            Trabzon yaylalarından doğrudan sofranıza doğal tereyağı, ilk hasat çay, kavrulmuş fındık ve günlük köy yumurtası.
+          </p>
+          <p class="text-xs text-cream-200/75">Trabzon, Türkiye · Hafta içi 09:00 – 18:00</p>
+        </div>
+
+        <!-- Categories Column -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Ürünlerimiz</h3>
+          <ul class="space-y-2 text-xs text-cream-200/80">
+            <li><button type="button" data-nav-cat="tereyagi" class="hover:text-white transition">Yayla Tereyağı</button></li>
+            <li><button type="button" data-nav-cat="cay" class="hover:text-white transition">Trabzon Çayı</button></li>
+            <li><button type="button" data-nav-cat="findik" class="hover:text-white transition">Karadeniz Fındığı</button></li>
+            <li><button type="button" data-nav-cat="yumurta" class="hover:text-white transition">Köy Yumurtası</button></li>
+            <li><button type="button" data-nav-cat="paket" class="hover:text-white transition">Tanışma Paketleri</button></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Info Column -->
+        <div class="lg:col-span-2 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Bilgi & Destek</h3>
+          <ul class="space-y-2 text-xs text-cream-200/80">
+            <li><a href="#paketleme" class="hover:text-white transition">Soğuk Kargo Süreci</a></li>
+            <li><a href="#tarifler" class="hover:text-white transition">Yayladan Tarifler</a></li>
+            <li><a href="#sss" class="hover:text-white transition">Sık Sorulan Sorular</a></li>
+            <li><button type="button" data-legal="iade" class="hover:text-white transition">İptal ve İade Şartları</button></li>
+            <li><button type="button" data-legal="kvkk" class="hover:text-white transition">KVKK Aydınlatma Metni</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="lg:col-span-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Yeni Hasattan İlk Sen Haberdar Ol</h3>
+          <p class="text-xs text-cream-200/80">Sezon açılışları ve abonelere özel %10 indirim fırsatlarını e-posta ile gönderelim.</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input id="newsletterEmail" type="email" required placeholder="E-posta adresiniz" class="flex-1 bg-white/10 border border-white/20 rounded-full px-4 py-2.5 text-xs text-white placeholder-cream-200/60 focus:outline-none focus:border-butter-400" />
+            <button type="submit" class="bg-butter-500 hover:bg-butter-600 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition shrink-0">Katıl</button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs text-emerald-300 font-medium"></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/65">
+        <p>© 2026 Taze Yayla (tazeyayla.com.tr). Tüm hakları saklıdır.</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-semibold text-cream-100">VISA</span>
+          <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-semibold text-cream-100">MASTERCARD</span>
+          <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-semibold text-cream-100">TROY</span>
+          <span class="px-2.5 py-1 rounded bg-white/10 text-[10px] font-semibold text-cream-100">HAVALE / EFT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Support Button -->
+  <button id="floatingWaBtn" type="button" title="WhatsApp Hızlı Sipariş ve Destek" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3 rounded-full shadow-xl transition text-xs sm:text-sm font-semibold">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">WhatsApp Destek</span>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-forest-900 text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-2xl border border-white/15 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-butter-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream-50 shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 bg-white border-b border-cream-300">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-forest-700"></i>
+          <h2 class="font-serif text-lg font-bold text-forest-900">Sepetim</h2>
+          <span id="drawerItemCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-forest-50 text-forest-700">0 ürün</span>
+        </div>
+        <button id="cartCloseBtn" type="button" class="p-1.5 rounded-lg text-stone-500 hover:bg-cream-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-3 bg-forest-50 border-b border-forest-100">
+        <p id="shippingProgressText" class="text-xs font-medium text-forest-800"></p>
+        <div class="w-full h-1.5 bg-forest-200/70 rounded-full overflow-hidden mt-2">
+          <div id="shippingProgressBar" class="h-full bg-forest-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Cart Footer / Summary -->
+      <div id="cartFooter" class="hidden bg-white border-t border-cream-300 p-5 space-y-4">
+        <!-- Promo Code -->
+        <form id="promoForm" class="flex gap-2">
+          <input id="promoInput" type="text" placeholder="İndirim kodu (Örn: YAYLA10)" class="flex-1 text-xs border border-cream-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-forest-600" />
+          <button type="submit" class="bg-cream-200 hover:bg-cream-300 text-forest-900 text-xs font-bold px-4 py-2 rounded-xl transition">Uygula</button>
+        </form>
+        <p id="promoFeedback" class="hidden text-xs font-medium"></p>
+
+        <!-- Totals -->
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Ara Toplam</span>
+            <span id="cartSubtotal">0 TL</span>
+          </div>
+          <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-700 font-medium">
+            <span>İndirim (%10)</span>
+            <span id="cartDiscount">-0 TL</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Soğuk Zincir Kargo</span>
+            <span id="cartShipping">99 TL</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-forest-900 pt-2 border-t border-cream-200">
+            <span>Toplam</span>
+            <span id="cartTotal">0 TL</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <button id="openCheckoutBtn" type="button" class="w-full bg-forest-700 hover:bg-forest-800 text-white font-semibold py-3 rounded-xl text-sm transition shadow-sm">
+            Siparişi Tamamla
+          </button>
+          <button id="copyWaOrderBtn" type="button" class="w-full flex items-center justify-center gap-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold py-2.5 rounded-xl text-xs transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            WhatsApp Sipariş Metnini Kopyala
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="productModalBackdrop" class="absolute inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="productModalClose" type="button" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 flex items-center justify-center shadow">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="productModalContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="checkoutBackdrop" class="absolute inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-cream-200">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Sipariş Bilgileri</h3>
+        <button id="checkoutCloseBtn" type="button" class="p-1.5 rounded-lg text-stone-500 hover:bg-cream-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="mt-4 space-y-3.5 text-sm">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Ad Soyad</label>
+            <input id="ckName" type="text" required placeholder="Örn: Ahmet Yılmaz" class="w-full border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Telefon</label>
+            <input id="ckPhone" type="tel" required placeholder="05XX XXX XX XX" class="w-full border border-cream-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Teslimat Adresi (İl / İlçe / Açık Adres)</label>
+          <textarea id="ckAddress" rows="2" required placeholder="Üsküdar / İstanbul ..." class="w-full border border-cream-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-forest-600"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Ödeme Yöntemi</label>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <label class="border border-forest-600 bg-forest-50 rounded-xl p-2.5 text-center font-semibold text-forest-900 cursor-pointer">
+              <input type="radio" name="payMethod" value="Kredi / Banka Kartı" checked class="sr-only" />
+              Kart (iyzico)
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2.5 text-center font-semibold text-stone-700 cursor-pointer">
+              <input type="radio" name="payMethod" value="Havale / EFT" class="sr-only" />
+              Havale / EFT
+            </label>
+            <label class="border border-cream-300 rounded-xl p-2.5 text-center font-semibold text-stone-700 cursor-pointer">
+              <input type="radio" name="payMethod" value="Kapıda Ödeme" class="sr-only" />
+              Kapıda Ödeme
+            </label>
+          </div>
+        </div>
+        <div class="bg-cream-100 rounded-2xl p-3.5 flex items-center justify-between text-sm">
+          <span class="text-stone-600 font-medium">Ödenecek Tutar:</span>
+          <span id="checkoutFinalTotal" class="font-extrabold text-forest-900 text-base">0 TL</span>
+        </div>
+        <button type="submit" class="w-full bg-forest-700 hover:bg-forest-800 text-white font-semibold py-3 rounded-xl transition">
+          Demo Siparişi Onayla
+        </button>
+        <p class="text-[11px] text-center text-stone-500">Bu ekran önizleme amaçlıdır; gerçek kart çekimi yapılmaz.</p>
+      </form>
+
+      <div id="checkoutSuccess" class="hidden py-6 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <div>
+          <h4 class="font-serif text-xl font-bold text-forest-900">Siparişiniz Alındı!</h4>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">Takip kodunuz: <strong id="confirmedOrderCode" class="text-forest-800"></strong></p>
+        </div>
+        <p class="text-xs text-stone-500 bg-cream-100 rounded-xl p-3">
+          Siparişiniz Trabzon soğuk zincir hazırlık sırasına alındı. Takip kodunu üst menüdeki <strong>Takip</strong> ekranında test edebilirsiniz.
+        </p>
+        <button id="checkoutDoneBtn" type="button" class="bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm px-6 py-2.5 rounded-full">
+          Alışverişe Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Order Tracking / WhatsApp / Legal Modal -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="infoBackdrop" class="absolute inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200">
+        <h3 id="infoModalTitle" class="font-serif text-lg font-bold text-forest-900"></h3>
+        <button id="infoModalClose" type="button" class="p-1.5 rounded-lg text-stone-500 hover:bg-cream-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="infoModalBody" class="mt-4 text-sm text-stone-700 space-y-3"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
